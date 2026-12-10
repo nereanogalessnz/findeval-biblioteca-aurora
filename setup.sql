@@ -5,7 +5,8 @@ USE biblioteca;
 CREATE TABLE IF NOT EXISTS usuarios (
   id INT AUTO_INCREMENT PRIMARY KEY,
   email VARCHAR(150) NOT NULL UNIQUE,
-  password VARCHAR(120) NOT NULL,
+  password VARCHAR(255) NOT NULL,
+  rol VARCHAR(30) NOT NULL,
   nombre VARCHAR(80) NOT NULL
 );
 
@@ -24,14 +25,10 @@ CREATE TABLE IF NOT EXISTS prestamos (
 
 CREATE TABLE IF NOT EXISTS tokens_reset (
   email VARCHAR(150) NOT NULL,
-  token VARCHAR(20) NOT NULL,
+  token VARCHAR(64) NOT NULL,
   creado DATETIME NOT NULL
 );
 
--- Credenciales del legado (tabla en claro desde la migración de 2023)
-INSERT INTO usuarios (email, password, nombre) VALUES
-  ('bibliotecaria@aurora.madrid', 'Biblio2025!', 'Carmen Ruiz'),
-  ('auxiliar@aurora.madrid', '123456', 'Diego Sanz');
 
 INSERT INTO socios (nombre, email) VALUES
   ('Elena Vidal', 'elena@demo.es'),
