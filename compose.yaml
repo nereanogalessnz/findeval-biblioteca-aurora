@@ -1,0 +1,26 @@
+services:
+  api:
+    build: .
+    container_name: aurora-backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "192.168.170.10:5000:5000"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    volumes:
+      - ./datos-persistentes:/var/lib/aurora/tmp
+    networks:
+      - bridge
+      - aurora-mail
+
+networks:
+  bridge:
+    external: true
+    name: bridge
+  aurora-mail:
+    external: true
+    name: aurora-mail
