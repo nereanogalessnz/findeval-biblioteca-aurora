@@ -5,3 +5,19 @@ __pycache__/
 npm-debug.log*
 Thumbs.db
 .DS_Store
+
+# Seguridad y archivos locales
+.env.*
+!.env.example
+*.bak
+*.pre-*
+*.key
+*.pem
+*.p12
+*.pfx
+datos-persistentes/
+certs/
+logs/
+*.log
+.pytest_cache/
+.venv/
