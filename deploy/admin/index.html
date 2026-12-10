@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Biblioteca Aurora - Administración</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js?v=2" defer></script>
+</head>
+<body>
+    <main>
+        <h1>Biblioteca Aurora</h1>
+        <p>Panel de administración</p>
+
+        <section id="login">
+            <h2>Inicio de sesión</h2>
+            <form id="form-login">
+                <label for="email">Correo electrónico</label>
+                <input type="email" id="email" required>
+
+                <label for="password">Contraseña</label>
+                <input type="password" id="password" required>
+
+                <button type="submit">Iniciar sesión</button>
+            </form>
+        </section>
+
+        <section id="panel" hidden>
+            <h2>Gestión de biblioteca</h2>
+            <p id="usuario"></p>
+            <button id="socios">Consultar socios</button>
+            <button id="vencidos">Préstamos vencidos</button>
+            <button id="logout">Cerrar sesión</button>
+            <pre id="resultados"></pre>
+        </section>
+
+        <p id="mensaje" role="status"></p>
+    </main>
+</body>
+</html>
