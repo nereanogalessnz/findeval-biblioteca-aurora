@@ -41,11 +41,41 @@ def limite_intentos(clave, maximo, segundos):
     return contador <= maximo
 
 def consulta(sql, params=()):
-    with POOL.cursor() as cur:
-        cur.execute(sql, params)
-        POOL.commit()
-        return cur.fetchall()
+    global POOL
 
+    if POOL.open:
+        try:
+            POOL.ping()
+        except pymysql.err.Error:
+            if POOL.open:
+                POOL.close()
+
+    if not POOL.open:
+        POOL = pymysql.connect(
+            **DB,
+            cursorclass=pymysql.cursors.DictCursor
+        )
+
+    try:
+        with POOL.cursor() as cur:
+            cur.execute(sql, params)
+            resultado = cur.fetchall()
+        POOL.commit()
+        return resultado
+    except Exception:
+        if POOL.open:
+            try:
+                POOL.rollback()
+            except pymysql.err.Error:
+                pass
+        raise
+
+
+@app.errorhandler(pymysql.err.OperationalError)
+@app.errorhandler(pymysql.err.InterfaceError)
+def error_base_datos(error):
+    app.logger.error("Error de conexion con MariaDB")
+    return jsonify(error="Base de datos temporalmente no disponible"), 503
 
 
 @app.before_request
