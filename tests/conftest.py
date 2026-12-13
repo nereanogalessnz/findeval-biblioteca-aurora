@@ -32,7 +32,7 @@ def cliente(backend):
 
 @pytest.fixture
 def origen():
-    return {"REMOTE_ADDR": "192.168.150.10"}
+    return {"REMOTE_ADDR": "172.30.20.10"}
 
 @pytest.fixture
 def autorizado(backend):

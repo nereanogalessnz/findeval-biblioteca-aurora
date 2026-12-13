@@ -11,7 +11,7 @@ def test_aislamiento(cliente):
 
 def test_ip_falsificada(cliente):
     r = cliente.get("/api/socios", headers={
-        "X-Forwarded-For": "192.168.150.10"
+        "X-Forwarded-For": "172.30.20.10"
     })
     assert r.status_code == 403
 

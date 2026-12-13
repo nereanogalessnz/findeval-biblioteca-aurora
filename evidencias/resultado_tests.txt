@@ -1,5 +1,5 @@
 ============================= test session starts ==============================
-platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/adminaurora/aurora-testing/bin/python
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /opt/aurora/backend/.venv/bin/python
 cachedir: .pytest_cache
 rootdir: /opt/aurora/backend
 collecting ... collected 37 items

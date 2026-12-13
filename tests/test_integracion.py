@@ -34,7 +34,7 @@ def real(tmp_path, monkeypatch):
          "Usuario Test", "bibliotecaria")
     )
 
-    m.cache.delete("rate:login:192.168.150.10")
+    m.cache.delete("rate:login:172.30.20.10")
 
     yield m
 
@@ -45,7 +45,7 @@ def real(tmp_path, monkeypatch):
 @pytest.fixture
 def sesion(real):
     c = real.app.test_client()
-    origen = {"REMOTE_ADDR": "192.168.150.10"}
+    origen = {"REMOTE_ADDR": "172.30.20.10"}
     r = c.post("/api/login", json={
         "email": "integracion@demo.es",
         "password": "PruebaIntegracion2026!"

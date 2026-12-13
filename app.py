@@ -87,7 +87,7 @@ def restringir_acceso():
     if request.path == "/api/salud":
         return None
 
-    if origen != "192.168.150.10":
+    if origen != "172.30.20.10":
         return jsonify(error="Acceso restringido"), 403
 
 @app.get("/api/salud")
