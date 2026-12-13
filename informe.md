@@ -361,9 +361,10 @@ Resultados:
 - Pruebas de API: 13 superadas.
 - Pruebas de recuperación: 6 superadas.
 - Pruebas de integración: 6 superadas.
-- Total: 34 pruebas superadas.
+- Pruebas de reconexión: 3 superadas.
+- Total: 37 pruebas superadas.
 - Fallos: 0.
-- Tiempo de ejecución registrado: 1,09 segundos.
+- Tiempo de ejecución registrado: 0,97 segundos.
 
 Las pruebas de integración utilizan instancias aisladas
 de MariaDB y Redis, independientes de los datos reales.
@@ -372,10 +373,10 @@ La evidencia se encuentra en:
 
 evidencias/resultado_tests.txt
 
-Commit: 2fa6d27.
+Commits: 2fa6d27 (suite inicial) y 461204d (validación All-in-One).
 
 No se ha calculado un porcentaje de cobertura de código.
-Las 34 pruebas no garantizan la ausencia de vulnerabilidades.
+Las 37 pruebas no garantizan la ausencia de vulnerabilidades.
 
 ## 6. Control de versiones
 
@@ -384,6 +385,13 @@ f373c29 - Correcciones del backend y base de datos.
 72d039f - Bastionado del script de informes.
 b24b7e8 - Despliegue Docker seguro.
 2fa6d27 - Suite de pruebas unitarias y de integración.
+12060d6 - Bastionado de cron y Redis.
+
+e9567dc - Reconexión automática a MariaDB y gestión de errores 503.
+
+74514c4 - Panel de administración y gestión de errores.
+
+461204d - Adaptación a All-in-One y validación de 37 pruebas.
 
 Repositorio:
 
@@ -411,7 +419,24 @@ Se han aplicado medidas de seguridad tanto en el código
 como en la infraestructura, reduciendo la superficie de ataque
 y separando los servicios según su función.
 
-Las 34 pruebas superadas respaldan el funcionamiento de las
+Las 37 pruebas superadas respaldan el funcionamiento de las
 medidas verificadas. Las limitaciones y comprobaciones
 pendientes se documentan para no afirmar que el sistema
 es completamente seguro.
+
+## Actualización de la arquitectura All-in-One
+
+Se ha migrado la infraestructura a una única máquina virtual
+con seis contenedores y redes Docker segmentadas.
+
+Esta decisión reduce el consumo de recursos y facilita
+la gestión del laboratorio, manteniendo el aislamiento
+entre los servicios.
+
+Como limitación, la máquina virtual constituye un punto
+único de fallo.
+
+Commit 461204d: adaptación de la IP de administración,
+actualización de los tests y verificación de las 37 pruebas.
+
+Las 37 pruebas han sido superadas sin errores.
